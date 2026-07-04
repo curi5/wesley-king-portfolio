@@ -1,12 +1,12 @@
 export const site = {
   brandName: "Wesley King",
   name: "Wesley King",
-  title: "Senior Power Platform Architect & Agentic AI Consultant",
+  title: "Power Platform Architect & Agentic AI Consultant",
   heroLabel: "Power Platform • Azure • Agentic AI",
   tagline:
     "Building intelligent, governed solutions with Power Platform, Copilot Studio, and Azure.",
   description:
-    "Senior Power Platform Architect specialising in Agentic AI solutions. Microsoft Certified in PL-600, AB-100 and more. Passionate about building secure, scalable intelligent applications and automation for enterprise clients.",
+    "Power Platform Architect specialising in Agentic AI solutions. Microsoft Certified in PL-600, AB-100 and more. Passionate about building secure, scalable intelligent applications and automation for enterprise clients.",
   url: "https://curi5.github.io/wesley-king-portfolio/",
   cvPath: "cv.pdf",
   cvButtonLabel: "CV",
