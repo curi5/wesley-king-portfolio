@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page Not Found" description="The page you are looking for could not be found.">
+  <section class="mx-auto flex max-w-6xl flex-col items-center px-6 py-24 text-center">
+    <p class="mb-2 text-sm font-medium uppercase tracking-widest text-azure">404</p>
+    <h1 class="mb-4 text-4xl font-bold text-text-primary">Page not found</h1>
+    <p class="mb-8 max-w-md text-text-muted">
+      The page you are looking for does not exist or may have been moved.
+    </p>
+    <a
+      href="/"
+      class="inline-flex items-center rounded-lg bg-azure px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-azure-light"
+    >
+      Back to Home
+    </a>
+  </section>
+</BaseLayout>

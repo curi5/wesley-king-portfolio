@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageBackground from "../../components/PageBackground.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const stories = await getCollection("success-stories", ({ data }) => !data.draft);
+
+  return stories.map((story) => ({
+    params: { slug: story.id },
+    props: { story },
+  }));
+}
+
+const { story } = Astro.props;
+const { Content } = await render(story);
+
+const formattedDate = story.data.date.toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<BaseLayout title={story.data.title} description={story.data.summary}>
+  <PageBackground>
+    <article class="mx-auto max-w-3xl px-6 py-16">
+    <header class="mb-10 border-b border-border pb-8">
+      <div class="mb-4 flex flex-wrap items-center gap-2 text-sm text-text-muted">
+        <time datetime={story.data.date.toISOString()}>{formattedDate}</time>
+        <span aria-hidden="true">&middot;</span>
+        <span>{story.data.client}</span>
+      </div>
+      <h1 class="mb-4 text-4xl font-bold text-text-primary">{story.data.title}</h1>
+      <p class="text-lg text-text-muted">{story.data.summary}</p>
+      {
+        story.data.tags.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {story.data.tags.map((tag) => (
+              <li class="rounded-full border border-border bg-bg-surface px-3 py-1 text-xs text-text-muted">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    <div class="prose-content">
+      <Content />
+    </div>
+
+    <footer class="mt-12 border-t border-border pt-8">
+      <a
+        href="/success-stories/"
+        class="text-sm font-medium text-azure hover:text-azure-light transition-colors"
+      >
+        &larr; Back to Success Stories
+      </a>
+    </footer>
+  </article>
+  </PageBackground>
+</BaseLayout>

@@ -1,0 +1,79 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<div class:list={["relative min-h-full", className]}>
+  <div
+    class="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg-primary"
+    aria-hidden="true"
+  >
+    <div
+      data-parallax-bg
+      class="parallax-bg-image absolute inset-0 opacity-40"
+    />
+    <div class="absolute inset-0 bg-bg-primary/75" />
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(0,120,212,0.08)_0%,_transparent_60%)]"
+    />
+  </div>
+  <slot />
+</div>
+
+<script>
+  let abortParallax: (() => void) | undefined;
+
+  function initParallaxBackground() {
+    abortParallax?.();
+
+    const layer = document.querySelector<HTMLElement>("[data-parallax-bg]");
+    if (!layer) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      layer.style.backgroundPosition = "center center";
+      return;
+    }
+
+    const factor = 0.12;
+    const maxOffset = 72;
+    let ticking = false;
+
+    const update = () => {
+      const offset = Math.min(window.scrollY * factor, maxOffset);
+      layer.style.backgroundPosition = `center calc(50% + ${offset}px)`;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    abortParallax = () => {
+      window.removeEventListener("scroll", onScroll);
+    };
+  }
+
+  initParallaxBackground();
+  document.addEventListener("astro:page-load", initParallaxBackground);
+</script>
+
+<style>
+  .parallax-bg-image {
+    background-image: url("/images/page-background.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    transform: scale(1.08);
+    transform-origin: center center;
+  }
+</style>

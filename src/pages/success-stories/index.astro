@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContentCard from "../../components/ContentCard.astro";
+import PageBackground from "../../components/PageBackground.astro";
+import { getCollection } from "astro:content";
+
+const stories = (await getCollection("success-stories"))
+  .filter((story) => !story.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout
+  title="Success Stories"
+  description="Real-world Power Platform, Azure, and AI project outcomes."
+>
+  <PageBackground>
+    <section class="mx-auto max-w-6xl px-6 py-16">
+    <header class="mb-12">
+      <h1 class="mb-4 text-4xl font-bold text-text-primary">Success Stories</h1>
+      <p class="max-w-2xl text-lg text-text-muted">
+        Selected projects delivering measurable impact with Microsoft technologies.
+      </p>
+    </header>
+
+    {
+      stories.length === 0 ? (
+        <p class="text-text-muted">No success stories yet. Check back soon.</p>
+      ) : (
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {stories.map((story) => (
+            <ContentCard
+              title={story.data.title}
+              summary={story.data.summary}
+              href={`/success-stories/${story.id}/`}
+              date={story.data.date}
+              tags={story.data.tags}
+              meta={story.data.client}
+            />
+          ))}
+        </div>
+      )
+    }
+  </section>
+  </PageBackground>
+</BaseLayout>

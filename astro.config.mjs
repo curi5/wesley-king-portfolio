@@ -1,5 +1,22 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
+import tailwindcss from '@tailwindcss/vite';
+
+const site = process.env.SITE_URL || 'https://curi5.github.io';
+const base = process.env.BASE_PATH || '/';
+
 // https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  output: 'static',
+  site,
+  base,
+  markdown: {
+    shikiConfig: {
+      theme: 'github-dark',
+    },
+  },
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

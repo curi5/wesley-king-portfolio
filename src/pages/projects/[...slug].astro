@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageBackground from "../../components/PageBackground.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects", ({ data }) => !data.draft);
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const formattedDate = project.data.date.toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary}>
+  <PageBackground>
+    <article class="mx-auto max-w-3xl px-6 py-16">
+      <header class="mb-10 border-b border-border pb-8">
+        <div class="mb-4 flex flex-wrap items-center gap-2 text-sm text-text-muted">
+          <time datetime={project.data.date.toISOString()}>{formattedDate}</time>
+        </div>
+        <h1 class="mb-4 text-4xl font-bold text-text-primary">{project.data.title}</h1>
+        <p class="text-lg text-text-muted">{project.data.summary}</p>
+        {
+          project.data.tags.length > 0 && (
+            <ul class="mt-6 flex flex-wrap gap-2">
+              {project.data.tags.map((tag) => (
+                <li class="rounded-full border border-border bg-bg-surface px-3 py-1 text-xs text-text-muted">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </header>
+
+      <div class="prose-content">
+        <Content />
+      </div>
+
+      <footer class="mt-12 border-t border-border pt-8">
+        <a
+          href="/projects/"
+          class="text-sm font-medium text-azure hover:text-azure-light transition-colors"
+        >
+          &larr; Back to Projects
+        </a>
+      </footer>
+    </article>
+  </PageBackground>
+</BaseLayout>

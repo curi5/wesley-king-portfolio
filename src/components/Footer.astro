@@ -1,0 +1,31 @@
+---
+import { site } from "../config/site";
+---
+
+<footer class="border-t border-border bg-bg-secondary">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
+    <p class="text-sm text-text-muted">
+      {site.name} |{" "}
+      <a
+        href={`mailto:${site.contact.email}`}
+        class="hover:text-azure transition-colors"
+      >
+        {site.contact.email}
+      </a>
+    </p>
+    <div class="flex items-center gap-4">
+      {
+        site.social.map((social) => (
+          <a
+            href={social.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm text-text-muted hover:text-azure transition-colors"
+          >
+            {social.name}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</footer>

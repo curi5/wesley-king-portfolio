@@ -1,0 +1,57 @@
+---
+interface Props {
+  title: string;
+  summary: string;
+  href: string;
+  date: Date;
+  tags?: string[];
+  meta?: string;
+}
+
+const { title, summary, href, date, tags = [], meta } = Astro.props;
+
+const formattedDate = date.toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<article class="group flex flex-col rounded-xl border border-border bg-bg-surface p-6 transition-all hover:border-azure/50 hover:shadow-lg hover:shadow-azure/5">
+  <div class="mb-3 flex flex-wrap items-center gap-2 text-xs text-text-muted">
+    <time datetime={date.toISOString()}>{formattedDate}</time>
+    {meta && (
+      <>
+        <span aria-hidden="true">&middot;</span>
+        <span>{meta}</span>
+      </>
+    )}
+  </div>
+
+  <h2 class="mb-2 text-xl font-semibold text-text-primary group-hover:text-azure transition-colors">
+    <a href={href} class="no-underline hover:no-underline">
+      {title}
+    </a>
+  </h2>
+
+  <p class="mb-4 flex-1 text-sm leading-relaxed text-text-muted">{summary}</p>
+
+  {
+    tags.length > 0 && (
+      <ul class="flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <li class="rounded-full bg-bg-secondary px-2.5 py-0.5 text-xs text-text-muted border border-border">
+            {tag}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <a
+    href={href}
+    class="mt-4 inline-flex items-center text-sm font-medium text-azure no-underline hover:text-azure-light transition-colors"
+  >
+    Read more &rarr;
+  </a>
+</article>
