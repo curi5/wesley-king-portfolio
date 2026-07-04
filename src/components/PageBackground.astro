@@ -1,9 +1,12 @@
 ---
+import { withBase } from "../utils/paths";
+
 interface Props {
   class?: string;
 }
 
 const { class: className = "" } = Astro.props;
+const backgroundImage = `url('${withBase("images/page-background.png")}')`;
 ---
 
 <div class:list={["relative min-h-full", className]}>
@@ -67,9 +70,9 @@ const { class: className = "" } = Astro.props;
   document.addEventListener("astro:page-load", initParallaxBackground);
 </script>
 
-<style>
+<style define:vars={{ backgroundImage }}>
   .parallax-bg-image {
-    background-image: url("/images/page-background.png");
+    background-image: var(--backgroundImage);
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center center;

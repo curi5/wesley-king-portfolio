@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ContentCard from "../../components/ContentCard.astro";
 import PageBackground from "../../components/PageBackground.astro";
 import { getCollection } from "astro:content";
+import { withBase } from "../../utils/paths";
 
 const stories = (await getCollection("success-stories"))
   .filter((story) => !story.data.draft)
@@ -31,7 +32,7 @@ const stories = (await getCollection("success-stories"))
             <ContentCard
               title={story.data.title}
               summary={story.data.summary}
-              href={`/success-stories/${story.id}/`}
+              href={withBase(`success-stories/${story.id}/`)}
               date={story.data.date}
               tags={story.data.tags}
               meta={story.data.client}

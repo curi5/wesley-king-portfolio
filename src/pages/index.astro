@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SocialLinks from "../components/SocialLinks.astro";
 import Certifications from "../components/Certifications.astro";
 import { site } from "../config/site";
+import { withBase } from "../utils/paths";
 
 const skillColors = {
   azure: "border-azure/40 bg-azure/10 text-azure",
@@ -47,7 +48,7 @@ for (let i = 0; i < site.skills.length; i += SKILLS_PER_ROW) {
 
           <div class="flex flex-wrap gap-4">
             <a
-              href={site.cvPath}
+              href={withBase(site.cvPath)}
               download
               class="inline-flex items-center rounded-lg bg-azure px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-azure-light"
             >
@@ -65,7 +66,7 @@ for (let i = 0; i < site.skills.length; i += SKILLS_PER_ROW) {
         <div class="hero-portrait">
           <div class="hero-portrait-frame">
             <img
-              src={site.profileImage}
+              src={withBase(site.profileImage)}
               alt={`Portrait of ${site.name}`}
               class="hero-portrait-image"
               width={320}
@@ -125,7 +126,7 @@ for (let i = 0; i < site.skills.length; i += SKILLS_PER_ROW) {
                         {rowItems.map((skill) => (
                           <li>
                             <a
-                              href={`/success-stories/${skill.successStory}/`}
+                              href={withBase(`success-stories/${skill.successStory}/`)}
                               class:list={[
                                 "expertise-badge rounded-full border px-4 py-2 text-sm font-medium whitespace-nowrap no-underline",
                                 skillColors[skill.color],
@@ -147,7 +148,7 @@ for (let i = 0; i < site.skills.length; i += SKILLS_PER_ROW) {
       </div>
 
       <a
-        href={site.expertiseEvidenceUrl}
+        href={withBase(site.expertiseEvidenceUrl)}
         class="mt-4 inline-flex text-sm font-medium text-azure hover:text-azure-light transition-colors"
       >
         {site.expertiseEvidenceLabel} &rarr;

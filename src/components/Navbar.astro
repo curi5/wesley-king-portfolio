@@ -1,46 +1,52 @@
 ---
 import { site } from "../config/site";
+import { withBase } from "../utils/paths";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/success-stories", label: "Success Stories" },
-  { href: "/projects", label: "Projects" },
+  { path: "", label: "Home" },
+  { path: "success-stories/", label: "Success Stories" },
+  { path: "projects/", label: "Projects" },
 ];
 
 const currentPath = Astro.url.pathname;
+const base = import.meta.env.BASE_URL;
+
+function isActive(path: string): boolean {
+  if (path === "") {
+    return currentPath === base || currentPath === base.replace(/\/$/, "");
+  }
+
+  return currentPath.startsWith(withBase(path).replace(/\/$/, ""));
+}
 ---
 
 <header class="sticky top-0 z-50 border-b border-border bg-bg-primary/90 backdrop-blur-md">
   <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-    <a href="/" class="text-lg font-semibold text-text-primary hover:text-azure transition-colors">
+    <a
+      href={withBase("")}
+      class="text-lg font-semibold text-text-primary hover:text-azure transition-colors"
+    >
       {site.brandName}
     </a>
 
     <ul class="flex items-center gap-1 sm:gap-2">
       {
-        navLinks.map((link) => {
-          const isActive =
-            link.href === "/"
-              ? currentPath === "/"
-              : currentPath.startsWith(link.href);
-
-          return (
-            <li>
-              <a
-                href={link.href}
-                class:list={[
-                  "rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                  isActive
-                    ? "bg-bg-surface text-azure"
-                    : "text-text-muted hover:text-text-primary hover:bg-bg-surface",
-                ]}
-                aria-current={isActive ? "page" : undefined}
-              >
-                {link.label}
-              </a>
-            </li>
-          );
-        })
+        navLinks.map((link) => (
+          <li>
+            <a
+              href={withBase(link.path)}
+              class:list={[
+                "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                isActive(link.path)
+                  ? "bg-bg-surface text-azure"
+                  : "text-text-muted hover:text-text-primary hover:bg-bg-surface",
+              ]}
+              aria-current={isActive(link.path) ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
       }
     </ul>
   </nav>

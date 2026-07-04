@@ -7,13 +7,13 @@ export const site = {
     "Building intelligent, governed solutions with Power Platform, Copilot Studio, and Azure.",
   description:
     "Senior Power Platform Architect specialising in Agentic AI solutions. Microsoft Certified in PL-600, AB-100 and more. Passionate about building secure, scalable intelligent applications and automation for enterprise clients.",
-  url: "https://curi5.github.io",
-  cvPath: "/cv.pdf",
+  url: "https://curi5.github.io/wesley-king-portfolio/",
+  cvPath: "cv.pdf",
   cvButtonLabel: "CV",
-  profileImage: "/images/wesley-king-profile.png",
+  profileImage: "images/wesley-king-profile.png",
   certificationsUrl:
     "https://learn.microsoft.com/api/credentials/share/en-us/WesleyKing-7085/133729B48967CEF7?sharingId=DEBCB373B1B81C8B",
-  expertiseEvidenceUrl: "/success-stories/",
+  expertiseEvidenceUrl: "success-stories/",
   expertiseEvidenceLabel: "See this expertise in action — browse success stories",
   certifications: [
     {
